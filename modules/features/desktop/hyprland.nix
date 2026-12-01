@@ -20,6 +20,7 @@
                 pkgs.slurp
                 pkgs.hyprpicker
                 pkgs.hyprpaper
+                pkgs.clipse
                 inputs.shtatus.packages.${pkgs.stdenv.hostPlatform.system}.default
             ];
 
