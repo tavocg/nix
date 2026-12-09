@@ -61,7 +61,6 @@
                     # creative
                     gimp
                     audacity
-                    reaper
                     kdePackages.kdenlive
                     darktable
                     config.local.packages.obs
