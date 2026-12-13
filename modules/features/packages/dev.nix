@@ -23,6 +23,7 @@
             gopls
             gore
             gotests
+            templ
 
             # lean
             lean4 # includes lake
