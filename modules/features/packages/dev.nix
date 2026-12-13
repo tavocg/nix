@@ -24,6 +24,9 @@
             gore
             gotests
 
+            # lean
+            lean4 # includes lake
+
             # web
             html-tidy
             js-beautify
@@ -33,6 +36,10 @@
 
             # nix
             nixfmt
+
+            # php
+            php
+            phpPackages.composer
 
             # python
             black
@@ -50,12 +57,17 @@
             shellcheck
             shfmt
 
+            # zig
+            zig
+            zls
+
             # tooling
             git
             git-lfs
             lazygit
             delta
             lazydocker
+            dockerfmt
             autoconf
             automake
             bison
