@@ -40,7 +40,14 @@ verify:
 repair:
 	nix store verify --all 2>&1 | awk -F"'" '/was modified!/ {print $$2}' | xargs -r nix store repair
 
-.PHONY: clean-garbage
-clean-garbage:
+.PHONY: clean
+clean: clean/nix clean/lorri
+
+.PHONY: clean/lorri
+clean/lorri:
+	lorri gc rm
+
+.PHONY: clean/nix
+clean/nix:
 	nix-collect-garbage -d
 	nix-collect-garbage
