@@ -1,5 +1,5 @@
 { ... }: {
-    flake.nixosModules.systemShell = { pkgs, ... }: {
+    flake.nixosModules.systemShell = { lib, pkgs, ... }: {
         users.defaultUserShell = pkgs.bashInteractive;
         environment.shells = [ pkgs.bashInteractive ];
         environment.shellAliases = {
@@ -22,9 +22,9 @@
                 fi
             '';
 
-            # NixOS writes its default prompt via promptInit, so source ~/.config/bashrc
-            # there to keep PS1/PROMPT_COMMAND from being overwritten when present.
-            promptInit = ''
+            # The user prompt sets PROMPT_COMMAND. Load it before direnv adds its hook.
+            promptInit = "";
+            interactiveShellInit = lib.mkBefore ''
                 if [ -r ~/.config/bashrc ]; then
                   . ~/.config/bashrc
                 fi
