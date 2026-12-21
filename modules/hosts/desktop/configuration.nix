@@ -24,6 +24,8 @@
             self.nixosModules.desktopHyprland
             self.nixosModules.desktopHyprlandAutologin
             self.nixosModules.gaming
+            self.nixosModules.gamingALVR
+            self.nixosModules.gamingFlightGear
 
             self.nixosModules.gpuNvidiaGTX1060
             self.nixosModules.gpuNvidiaCUDA

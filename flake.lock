@@ -3,11 +3,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1797142501,
-        "narHash": "sha256-S+tk468s7RWvfz8lrxQECSnY6egLpeWvRMxk2Ihec0w=",
+        "lastModified": 1797833353,
+        "narHash": "sha256-aN7HeEJ81LCn4cWpM1WxEzJBEt2AKEOxHJ1P4sNX41E=",
         "owner": "tavocg",
         "repo": "dotfiles",
-        "rev": "bb6fc469f22d3029e350fb0ba272c645ea69b612",
+        "rev": "26037d8e1c2b5505968524e84d83d65c87ec0db3",
         "type": "gitlab"
       },
       "original": {
