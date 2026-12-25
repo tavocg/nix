@@ -2,6 +2,8 @@
     flake.nixosModules.gamingALVR =
         { lib, pkgs, ... }:
         let
+            # FIXME: Drop the Qt wrapper and update the README launch options
+            # once SteamVR's vrmonitor starts with its bundled Qt on Hyprland.
             inherit (pkgs.qt5) qtbase qtmultimedia qtsvg;
             qtLibs = lib.makeLibraryPath [
                 qtbase
@@ -38,8 +40,8 @@
                 enable = true;
                 openFirewall = true;
 
-                # ALVR's FFmpeg 6.0 cannot build against SVT-AV1 4.x.
-                # This only disables the software AV1 encoder, leaving NVENC intact.
+                # FIXME: Remove this override. Nixpkgs cdaea04 already disables
+                # SVT-AV1 for ALVR's FFmpeg 6.0, which fails to build with SVT-AV1 4.x.
                 package = pkgs.alvr.override {
                     ffmpeg-alvr = pkgs.alvr.ffmpeg-alvr.override {
                         ffmpeg_6 = pkgs.ffmpeg_6.override { withSvtav1 = false; };
