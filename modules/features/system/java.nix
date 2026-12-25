@@ -2,6 +2,8 @@
     flake.overlays.openjdkXdgCache =
         final: prev:
         let
+            # FIXME: Retire each patched JDK once its stock build stores the
+            # font cache under XDG_CACHE_HOME. Update Maven and Minecraft too.
             patchFontCache =
                 jdk:
                 jdk.overrideAttrs (old: {
