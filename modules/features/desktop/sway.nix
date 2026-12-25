@@ -29,7 +29,9 @@
             (lib.mkIf config.local.user.enable {
                 services.getty = {
                     autologinUser = config.local.user.name;
-                    autologinOnce = false; # TODO: should be true? but it didnt seem to work when true?
+                    # FIXME: Retest autologinOnce = true. Sway should start on
+                    # tty1 at boot and return to a login prompt after logout.
+                    autologinOnce = false;
                 };
             })
         ];
