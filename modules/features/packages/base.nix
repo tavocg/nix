@@ -92,7 +92,19 @@
             pbzip2
             pigz
             pixz
-            unar
+            # FIXME: Replace this override with unar once the following succeeds.
+            # nix build .#nixosConfigurations.desktop.pkgs.unar --no-link
+            # Clang 23 rejects GNUstep 1.29's constant-string probe and
+            # the __block instance variable in its public headers.
+            (
+                let
+                    clangStdenv = llvmPackages_21.stdenv;
+                in
+                unar.override {
+                    inherit clangStdenv;
+                    gnustep-base = pkgs.gnustep-base.override { inherit clangStdenv; };
+                }
+            )
             unzip
             zip
             unrar
