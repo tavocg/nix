@@ -1,5 +1,7 @@
 { lib, ... }:
 let
+    # FIXME: Drop the startx patch and use the stock NixOS module once
+    # xinit puts .serverauth files under XDG_RUNTIME_DIR by default.
     mkStartxPackage =
         pkgs:
         pkgs.xinit.overrideAttrs (old: {
