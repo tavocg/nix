@@ -25,6 +25,7 @@
             self.nixosModules.desktopHyprlandAutologin
             self.nixosModules.gaming
             self.nixosModules.gamingALVR
+            self.nixosModules.gamingBedrockOnLinux
             self.nixosModules.gamingFlightGear
 
             self.nixosModules.gpuNvidiaGTX1060

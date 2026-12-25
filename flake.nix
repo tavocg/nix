@@ -2,6 +2,11 @@
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+        bedrock-on-linux = {
+            url = "github:Wyze3306/BedrockOnLinux";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         fdcr = {
             url = "github:tavocg/fdcr";
             inputs.nixpkgs.follows = "nixpkgs";
