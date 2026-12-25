@@ -40,13 +40,19 @@
                 enable = true;
                 openFirewall = true;
 
-                # FIXME: Remove this override. Nixpkgs cdaea04 already disables
-                # SVT-AV1 for ALVR's FFmpeg 6.0, which fails to build with SVT-AV1 4.x.
-                package = pkgs.alvr.override {
-                    ffmpeg-alvr = pkgs.alvr.ffmpeg-alvr.override {
-                        ffmpeg_6 = pkgs.ffmpeg_6.override { withSvtav1 = false; };
+                # FIXME: Drop this package block once the stock build succeeds.
+                # nix build .#nixosConfigurations.desktop.pkgs.alvr --no-link
+                # This revision predates the Rust and Clang breakage and the SVT-AV1 fix.
+                package =
+                    let
+                        pinned = builtins.getFlake "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+                        prev = pinned.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+                    in
+                    prev.alvr.override {
+                        ffmpeg-alvr = prev.alvr.ffmpeg-alvr.override {
+                            ffmpeg_6 = prev.ffmpeg_6.override { withSvtav1 = false; };
+                        };
                     };
-                };
             };
         };
 }
