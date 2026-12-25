@@ -17,6 +17,9 @@ Run `sudo make switch` on `desktop`. Open ALVR from the application menu or run
 
 ### SteamVR error 303 on the GTX 1060
 
+<!-- FIXME: Remove the depot and launcher workaround once stock SteamVR
+streams to PhoneVR through ALVR on the GTX 1060 without error 303. -->
+
 SteamVR 2.18.4 and 2.19.7 crashed in the compositor on this desktop. PhoneVR
 streaming worked with ALVR 20.14.1 and SteamVR 2.15.6 using the 2.18.4
 `bin/linux64/vrcompositor-launcher.sh`. The newer script finds
