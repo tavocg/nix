@@ -23,11 +23,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1798045428,
-        "narHash": "sha256-zdoywo0vPOW+LkM4LtpRFq60g5SsnXyY7uaWcmpZUY4=",
+        "lastModified": 1798222401,
+        "narHash": "sha256-s95QaE9uhgvtlLVQKKFUHrJTLJnY1rcLthQ1p/6f900=",
         "owner": "tavocg",
         "repo": "dotfiles",
-        "rev": "447d486e7a4b3a7817bbe3da6293893ea6d2b515",
+        "rev": "b37702ff1586be697a11de92f08d0965704ce4c9",
         "type": "gitlab"
       },
       "original": {
@@ -115,11 +115,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
