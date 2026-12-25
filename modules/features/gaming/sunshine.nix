@@ -29,6 +29,8 @@
                         pkgs.sunshine
                 ).overrideAttrs
                     (old: {
+                        # FIXME: Drop this overrideAttrs and sunshine-ranges-to.patch
+                        # once unpatched Sunshine builds with the GTX 1060's CUDA toolchain.
                         # Sunshine uses std::ranges::to (C++23), which is missing from the GCC
                         # 13 libstdc++ that ships with the pinned CUDA 12.6 package set (used
                         # for Pascal GPUs). Patch the single debug-log use so it builds there.
