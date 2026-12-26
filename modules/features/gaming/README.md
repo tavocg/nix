@@ -62,3 +62,15 @@ you can also use **Developer → Debug Commands** and run
 The `fgfs` wrapper makes the Vulkan loader and GL/EGL libraries available to
 SteamVR's OpenXR runtime. If `xrCreateInstance` returns `-2`, check
 `~/.local/share/Steam/logs/xrclient_.txt` for the underlying error.
+
+## FlightGear with OpenTrack
+
+1. Open `opentrack`, choose your input device, and select **FlightGear** as
+   the output. Set the destination to `127.0.0.1` on UDP port `5542`, then
+   click **Start**.
+2. Run `fgfs-headtracker --launcher --disable-vr` and start a flight.
+3. Use **Headtracker → Headtracker Options** to adjust tracking in the cockpit.
+
+The `fgfs-headtracker` command loads the [Headtracker add-on](https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Addons/Headtracker/)
+and configures the local UDP input. The regular `fgfs` command and the
+FlightGear application menu entry keep their existing behavior.
